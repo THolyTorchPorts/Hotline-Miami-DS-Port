@@ -1,0 +1,11 @@
+CC=gcc
+CFLAGS=-std=gnu11 -O1 -g -Iruntime -Igen -w
+RT=$(wildcard runtime/*.c)
+GEN=$(wildcard gen/*.c)
+OBJ=$(patsubst runtime/%.c,build/pc/%.o,$(RT)) $(patsubst gen/%.c,build/pc/gen_%.o,$(GEN))
+build/pc/hmpc: $(OBJ)
+	$(CC) -o $@ $(OBJ) -lm
+build/pc/%.o: runtime/%.c runtime/*.h gen/gm_ids.h
+	$(CC) $(CFLAGS) -c $< -o $@
+build/pc/gen_%.o: gen/%.c gen/gm_gen.h runtime/gm.h
+	$(CC) $(CFLAGS) -c $< -o $@
