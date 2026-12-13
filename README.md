@@ -45,5 +45,6 @@ The `nitrofs/` folder (`hm.pak` and `music/*.adp`, ~62 MB total) is not stored d
 
 1. Download `HotlineMiamiDS.nds` from the latest [Release](../../releases) and place it in the root of this repository.
 2. Extract the embedded `nitrofs/` filesystem from the ROM using `ndstool`:
+
    ```bash
    ndstool -x HotlineMiamiDS.nds -d nitrofs
