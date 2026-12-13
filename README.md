@@ -38,7 +38,12 @@ Native **Hotline Miami** port for **Nintendo DS and Nintendo DSi** (hybrid ROM, 
 - **Reduced cache on DS (4 MB):** occasional card/ROM reads may occur when switching rooms or in large areas to keep memory free.
 
 ## Building from Source
-Requires **BlocksDS** (`arm-none-eabi-gcc` + `ndstool`):
+Requires **BlocksDS** (`arm-none-eabi-gcc` + `ndstool`).
 
-```bash
-make -j2
+### Preparing `nitrofs/` (Required Assets)
+The `nitrofs/` folder (`hm.pak` and `music/*.adp`, ~62 MB total) is not stored directly in this Git repository to keep the repo lightweight and clean. To compile or modify the project:
+
+1. Download `HotlineMiamiDS.nds` from the latest [Release](../../releases) and place it in the root of this repository.
+2. Extract the embedded `nitrofs/` filesystem from the ROM using `ndstool`:
+   ```bash
+   ndstool -x HotlineMiamiDS.nds -d nitrofs
